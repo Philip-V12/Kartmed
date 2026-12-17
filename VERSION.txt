@@ -1,0 +1,14 @@
+Kartmed Medical Supplies LLC website
+Version 2
+Built 2026-12-17
+
+Open index.html in a browser. All pages are static HTML, CSS and JavaScript.
+Fonts load from Google Fonts when online and fall back to system fonts offline.
+Domain: https://kartmedicals.com (canonical URLs, sitemap.xml and robots.txt use it).
+
+Changes since version 1:
+- Four product pages (perdenser, deromper, frepass, perfiller) plus a products listing page.
+- Canonical, Open Graph and JSON-LD tags, sitemap.xml, robots.txt, share image.
+- Manufacturer (Lepu Medical) named on product pages.
+- Shorter home title, image width and height attributes, address markup.
+- Sharper product images.
