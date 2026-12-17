@@ -20,6 +20,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=27">
+<style>
+/* video banner behind the "connected from Dubai" section, this page only */
+.sec.video-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100svh,56.25vw);background:#04102E;color:#fff}
+.video-banner__bg{position:absolute;inset:0;z-index:-1}
+.video-banner__bg video{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.video-banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,16,46,.74) 0%,rgba(4,16,46,.52) 40%,rgba(4,16,46,0) 64%)}
+.video-banner .intro{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+.video-banner .intro>*{max-width:min(35rem,50vw)}
+.video-banner .intro h2{color:#fff;margin-bottom:0}
+.video-banner .lede{color:#fff}
+.video-banner .btn--line{border-color:#fff;color:#fff}
+.video-banner .btn--line:hover{background:#fff;color:#1E56C6}
+@media (max-width:760px){
+  .sec.video-banner{display:block;min-height:0;padding-top:84vw}
+  .video-banner__bg{bottom:auto;height:96vw}
+  .video-banner__bg video{object-position:93% 50%}
+  .video-banner__bg::after{background:linear-gradient(180deg,rgba(4,16,46,0) 55%,#04102E 97%)}
+  .video-banner .intro>*{max-width:none}
+}
+</style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 </head>
 <body>
@@ -50,7 +70,19 @@
  <div class="hero__meta wrap" style="position:absolute;left:50%;transform:translateX(-50%);justify-content:flex-end"><i></i><span>Dubai Media City, United Arab Emirates</span></div>
 </section>
 
-<section class="sec">
+<section class="sec video-banner">
+ <div class="video-banner__bg" aria-hidden="true"><video muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/kartmed-hero-poster.jpg"><source src="assets/video/kartmed-hero.mp4" type="video/mp4"></video></div>
+ <script>
+ /* play only while on screen; stay on the still image for visitors who prefer reduced motion */
+ (function(){
+  var v=document.querySelector('.video-banner video');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  v.muted=true;
+  var play=function(){var p=v.play();if(p)p.catch(function(){});};
+  if(!('IntersectionObserver' in window)){play();return;}
+  new IntersectionObserver(function(e){e[e.length-1].isIntersecting?play():v.pause();},{rootMargin:'200px 0px'}).observe(v);
+ })();
+ </script>
  <div class="wrap intro">
   <div ><h2>Supplies, patients and physicians, connected from Dubai.</h2></div>
   <div >
