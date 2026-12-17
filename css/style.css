@@ -333,3 +333,8 @@ address{font-style:normal}
 @media (max-width:1060px){.pillars-sec .pillar,.pillars-sec .pillar:first-child,.pillars-sec .pillar:last-child{border-top-color:var(--line)}}
 
 .pillars-sec .pillar .p-art{background:#fff;border:1px solid var(--line)}
+
+/* globe in the Medical Tourism pillar, no border lines */
+.pillars-sec .pillar .p-art{border:0}
+.pillars-sec .pillar,.pillars-sec .pillar:first-child,.pillars-sec .pillar:last-child{border-left:0;border-top:0}
+.p-art--globe canvas{display:block;width:100%;height:100%}
