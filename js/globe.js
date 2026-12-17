@@ -37,7 +37,7 @@
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W, H) * 0.4;
+    R = Math.min(W, H) * 0.42;
   }
   var LV = [];
   for (var q0 = 0; q0 < LAND.length; q0 += 2) LV.push(vec({ lat: LAND[q0], lon: LAND[q0 + 1] }));
@@ -89,7 +89,7 @@
     CITIES.forEach(function (c, k) {
       var cv3 = vec(c), steps = 48, pts = [], j, tt, q, lift, vis = false;
       for (j = 0; j <= steps; j++) {
-        tt = j / steps; q = slerp(cv3, dv, tt); lift = Math.sin(tt * Math.PI) * 0.22;
+        tt = j / steps; q = slerp(cv3, dv, tt); lift = Math.sin(tt * Math.PI) * 0.18;
         p = proj(q, yaw, lift); pts.push(p);
       }
       ctx.beginPath(); first = true;

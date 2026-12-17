@@ -268,7 +268,7 @@ section{position:relative}
   .cards3{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
 }
-@media (max-width:900px){
+@media (max-width:1100px){
   .menu-btn{display:flex}
   .nav{position:fixed;inset:var(--header-h) 0 auto 0;max-height:calc(100svh - var(--header-h));overflow:auto;flex-direction:column;align-items:stretch;gap:0;background:var(--abyss);padding:1rem 1.5rem 2rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;border-bottom:1px solid var(--line-dark)}
   .nav.open{opacity:1;visibility:visible}
@@ -310,7 +310,7 @@ address{font-style:normal}
 .menu-btn{border-color:var(--line);color:var(--abyss)}
 .site-footer .brand{display:inline-block;background:#fff;padding:.7rem .9rem}
 .site-footer .brand img{height:60px}
-@media (max-width:900px){
+@media (max-width:1100px){
   .nav{background:#fff;border-bottom:1px solid var(--line)}
   .nav a{border-bottom-color:var(--line)}
   .site-header{background:#fff}
@@ -338,3 +338,38 @@ address{font-style:normal}
 .pillars-sec .pillar .p-art{border:0}
 .pillars-sec .pillar,.pillars-sec .pillar:first-child,.pillars-sec .pillar:last-child{border-left:0;border-top:0}
 .p-art--globe canvas{display:block;width:100%;height:100%}
+.pillars-sec .pillar .p-img,.pillars-sec .pillar .p-art{height:300px}
+
+.pillars-sec .pillar .p-art svg{width:100%;height:100%}
+
+/* responsive hardening */
+.product__grid>*,.split>*,.intro>*,.two>*,.contact>*,.band>*,.sec-head--row>*,.foot>*{min-width:0}
+.thumbs{flex-wrap:wrap}
+h1,h2,h3,p,li,.mfr,.kv{overflow-wrap:break-word}
+img,svg,canvas,video{max-width:100%}
+@media (max-width:900px){
+  .product__grid{grid-template-columns:minmax(0,1fr)}
+  .product:nth-of-type(odd) .product__media{order:0}
+  .product__media{position:static}
+  .nav{max-height:calc(100dvh - var(--header-h))}
+}
+@media (max-width:640px){
+  .thumbs button{width:calc((100% - 1.8rem)/4)}
+  .pillars-sec .pillar .p-img,.pillars-sec .pillar .p-art{height:260px}
+  .brand img{height:48px}
+  .subnav .wrap{gap:1.4rem}
+}
+@media (hover:none){.nav a,.subnav a,.tab,.btn,.thumbs button{min-height:44px}}
+
+.btn{max-width:100%;white-space:normal;text-align:center}
+
+.wa{background:#25D366;color:#fff}
+.wa:hover{background:#1EBE5A}
+
+/* floating WhatsApp: logo only, no box */
+.wa,.wa:hover{background:none;border-radius:0;width:60px;height:60px;transition:transform .2s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:100%;height:100%}
+
+.btn--wa{background:#25D366;color:#fff}
+.btn--wa:hover{background:#1EBE5A;color:#fff}
