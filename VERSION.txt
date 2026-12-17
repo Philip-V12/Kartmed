@@ -1,14 +1,15 @@
 Kartmed Medical Supplies LLC website
-Version 2
+Version 3
 Built 2026-12-17
 
 Open index.html in a browser. All pages are static HTML, CSS and JavaScript.
 Fonts load from Google Fonts when online and fall back to system fonts offline.
 Domain: https://kartmedicals.com (canonical URLs, sitemap.xml and robots.txt use it).
 
-Changes since version 1:
-- Four product pages (perdenser, deromper, frepass, perfiller) plus a products listing page.
-- Canonical, Open Graph and JSON-LD tags, sitemap.xml, robots.txt, share image.
-- Manufacturer (Lepu Medical) named on product pages.
-- Shorter home title, image width and height attributes, address markup.
-- Sharper product images.
+Changes since version 2:
+- Official Kartmed logo in the header and footer, plus favicon, app icon and share image made from it.
+- Seven new product images (Perdenser, Frepass, Perfiller) with descriptive file names and alt text.
+- Product structured data and an image sitemap.
+- Animated globe on the Medical Tourism page, with real continents and lines linking cities to Dubai.
+- New flat theme with no gradients: blues #00D4FF, #0EA5F0, #226CE0, #1E56C6 and white, with slate grey and light grey neutrals.
+- Royal blue section headings and a white "Our three core pillars" section.

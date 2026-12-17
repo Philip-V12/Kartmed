@@ -20,10 +20,7 @@
     skylineSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     skylineSvg.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-    const defs = mk('defs', {});
-    defs.innerHTML = '<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5c45" stop-opacity=".75"/><stop offset="1" stop-color="#062a20" stop-opacity=".95"/></linearGradient>' +
-      '<linearGradient id="md" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#083528"/><stop offset="1" stop-color="#031a13"/></linearGradient>';
-    skylineSvg.appendChild(defs);
+
 
     const layer = (fill, count, minH, maxH, minW, maxW, spikes) => {
       const g = mk('g', { fill });
@@ -42,7 +39,7 @@
       }
       return g;
     };
-    skylineSvg.appendChild(layer('url(#bk)', 0, 80, 210, 26, 60, true));
+    skylineSvg.appendChild(layer('#226CE0', 0, 80, 210, 26, 60, true));
 
     /* Burj Khalifa — stepped, tapering spire */
     const bx = 1090;
@@ -52,18 +49,18 @@
     for (let i = half.length - 1; i >= 0; i--) d += ` L${bx + half[i][0]},${half[i][1]}`;
     d += ' Z';
     const burjGroup = mk('g', {});
-    burjGroup.appendChild(mk('path', { d, fill: 'url(#md)' }));
-    burjGroup.appendChild(mk('path', { d, fill: 'none', stroke: 'rgba(47,211,154,.35)', 'stroke-width': '1' }));
+    burjGroup.appendChild(mk('path', { d, fill: '#0EA5F0' }));
+    burjGroup.appendChild(mk('path', { d, fill: 'none', stroke: 'rgba(0,212,255,.35)', 'stroke-width': '1' }));
     skylineSvg.appendChild(burjGroup);
 
     /* Burj Al Arab sail */
     const sx = 380;
-    skylineSvg.appendChild(mk('path', { d: `M${sx},400 V250 Q${sx + 6},190 ${sx + 30},140 Q${sx + 70},210 ${sx + 62},250 V400Z`, fill: 'url(#md)' }));
+    skylineSvg.appendChild(mk('path', { d: `M${sx},400 V250 Q${sx + 6},190 ${sx + 30},140 Q${sx + 70},210 ${sx + 62},250 V400Z`, fill: '#0EA5F0' }));
 
-    skylineSvg.appendChild(layer('#02100b', 0, 40, 150, 22, 58, false));
+    skylineSvg.appendChild(layer('#1E56C6', 0, 40, 150, 22, 58, false));
 
     /* window lights */
-    const lights = mk('g', { class: 'lights', fill: '#e9d9a0' });
+    const lights = mk('g', { class: 'lights', fill: '#00D4FF' });
     for (let i = 0; i < 70; i++) {
       const c = mk('circle', { cx: (rnd() * W).toFixed(0), cy: (300 + rnd() * 95).toFixed(0), r: (0.9 + rnd() * 0.9).toFixed(1) });
       c.style.animationDelay = (rnd() * 5).toFixed(2) + 's';
@@ -166,10 +163,10 @@
       const prog = Math.min(1, Math.max(0, (t - b.t0 - 0.4) / b.dur));
       if (prog <= 0) continue;
       const fade = 0.25 + (1 - b.depth / 8) * 0.5;
-      ctx.strokeStyle = `rgba(47,211,154,${0.10 * fade})`;
+      ctx.strokeStyle = `rgba(0,212,255,${0.10 * fade})`;
       ctx.lineWidth = b.width * 5;
       strokeBranch(b, prog, ox, oy);
-      ctx.strokeStyle = `rgba(120,240,190,${0.55 * fade})`;
+      ctx.strokeStyle = `rgba(0,212,255,${0.55 * fade})`;
       ctx.lineWidth = b.width;
       strokeBranch(b, prog, ox, oy);
     }
@@ -179,15 +176,16 @@
       const grown = Math.min(1, Math.max(0, (t - b.t0 - 0.4) / b.dur));
       if (grown < 1) continue;
       const q = pointAt(b, p.u);
-      const g = ctx.createRadialGradient(q.x + ox, q.y + oy, 0, q.x + ox, q.y + oy, 12 + b.width * 3);
-      g.addColorStop(0, 'rgba(230,255,244,.95)'); g.addColorStop(0.3, 'rgba(47,211,154,.5)'); g.addColorStop(1, 'rgba(47,211,154,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, 12 + b.width * 3, 0, 6.283); ctx.fill();
+      const gr = 12 + b.width * 3;
+      ctx.fillStyle = 'rgba(0,212,255,.28)';
+      ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, gr, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, 2.6, 0, 6.283); ctx.fill();
     }
 
     for (const p of particles) {
       const tw = 0.5 + 0.5 * Math.sin(t * 0.8 + p.p);
-      ctx.fillStyle = `rgba(191,238,219,${p.a * tw})`;
+      ctx.fillStyle = `rgba(255,255,255,${p.a * tw})`;
       ctx.beginPath(); ctx.arc(p.x + ox * 1.6, p.y + oy * 1.6, p.r, 0, 6.283); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
