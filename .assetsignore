@@ -1,0 +1,6 @@
+.idea
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+VERSION.txt
