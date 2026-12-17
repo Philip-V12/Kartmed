@@ -373,3 +373,61 @@ img,svg,canvas,video{max-width:100%}
 
 .btn--wa{background:#25D366;color:#fff}
 .btn--wa:hover{background:#1EBE5A;color:#fff}
+
+/* two pillars and two-card rows after the referral section was removed */
+.pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
+@media (min-width:901px){.cards3.cards3--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1060px){.pillars{grid-template-columns:1fr}}
+
+/* logo: no blue tap, drag or selection highlight when clicked */
+.brand,.brand img,.faq summary{-webkit-tap-highlight-color:transparent}
+.brand,.brand img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+a.brand:focus:not(:focus-visible){outline:none}
+a.brand:active{background:transparent;opacity:1}
+.site-footer a.brand:active{background:#fff}
+
+/* FAQ blocks and keyword copy */
+.faq{background:var(--mist)}
+.faq-list{max-width:880px}
+.faq details{background:#fff;border:1px solid var(--line);border-left:4px solid #226CE0;margin:0 0 .75rem}
+.faq summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:600;color:#1E56C6;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;color:#226CE0;flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 1.3rem 1.25rem;color:var(--ink-2)}
+.seo-copy h2{color:#226CE0;margin-bottom:1rem}
+.seo-copy .big{max-width:64rem}
+.sec-head .lede a,.big a{color:#226CE0;text-decoration:underline;text-underline-offset:3px}
+
+/* theme polish: consistent royal blue headings on light sections and gentle hover feedback */
+.faq h2,.sec:not(.deep):not(.dark) .sec-head h2,.seo-copy h2{color:#226CE0}
+.faq-list{max-width:960px}
+.faq details{transition:box-shadow .2s,border-color .2s}
+.faq details:hover,.faq details[open]{border-color:#226CE0;box-shadow:0 6px 18px rgba(34,108,224,.12)}
+.tile{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,86,198,.16);border-color:#226CE0}
+.btn{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.subnav a{transition:color .2s,border-color .2s}
+@media (prefers-reduced-motion:reduce){.tile,.btn,.faq details{transition:none}.tile:hover,.btn:hover{transform:none}}
+.seo-copy{padding-bottom:0}
+.seo-copy + .faq{padding-top:2.5rem}
+
+/* LEPU Medical partner band, logo links and footer mention */
+.partner{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3rem 0}
+.partner__in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:3rem;align-items:center}
+.partner__logo{background:#fff;border:1px solid var(--line);padding:1.6rem 1.8rem;display:flex;align-items:center;justify-content:center}
+.partner h2{color:#226CE0;margin:0 0 .6rem;font-size:clamp(1.5rem,2.4vw,2rem)}
+.partner p{margin:0 0 1.2rem;color:var(--ink-2);max-width:46rem}
+.lepu-logo{display:inline-block;line-height:0}
+.lepu-logo img{display:block;height:auto;width:100%;max-width:240px}
+.mfr{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.mfr em{font-style:normal;color:var(--ink-2)}
+.lepu-logo--inline img{width:132px}
+.foot-partner{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}
+.lepu-logo--foot{background:#fff;padding:.45rem .7rem}
+.lepu-logo--foot img{width:104px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+.legal span+span{opacity:.8;font-size:.85rem}
+@media (max-width:760px){.partner__in{grid-template-columns:1fr;gap:1.5rem}.partner__logo{max-width:300px}}
+.sec.sec--white{background:#fff}
