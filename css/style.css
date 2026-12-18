@@ -466,3 +466,24 @@ a.brand:active{background:transparent;opacity:1}
 .partner__logo{background:none;border:0;padding:0;justify-content:flex-start}
 .partner__logo .lepu-logo img{max-width:260px}
 @media (max-width:640px){.brand img{height:36px}.site-footer .brand img{height:46px}}
+
+/* green video banner flows out of the green hero: soft top fade, no hard seam */
+.video-banner__bg::before{content:"";position:absolute;inset:0 0 auto 0;height:22%;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0A6E55 0%,rgba(10,110,85,.6) 45%,rgba(10,110,85,0) 100%)}
+.hero{border-bottom:0}
+
+/* white video banner: green hero fades softly into white, dark text on the light video */
+.sec.video-banner{background:#fff;color:var(--ink)}
+.video-banner__bg::before{content:"";position:absolute;inset:0 0 auto 0;height:26%;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0A6E55 0%,rgba(10,110,85,.55) 22%,rgba(255,255,255,.6) 60%,rgba(255,255,255,0) 100%)}
+.video-banner__bg::after{background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 34%,rgba(255,255,255,0) 50%)}
+.video-banner .intro h2{color:#0A6E55}
+.video-banner .big{color:var(--ink)}
+.video-banner .lede{color:var(--ink-2)}
+.video-banner .btn--line{border-color:#0A6E55;color:#0A6E55}
+.video-banner .btn--line:hover{background:#0A6E55;color:#fff}
+.sec.video-banner{padding-top:max(3rem,9vw)}
+@media (max-width:1100px){
+  .sec.video-banner{padding:55vw 0 4.5rem}
+  .video-banner__bg::before{height:20%}
+  .video-banner__bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 70%,#fff 99%)}
+}
+@media (max-width:760px){.sec.video-banner{padding-top:88vw}}
