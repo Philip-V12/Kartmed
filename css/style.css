@@ -478,3 +478,6 @@ a.brand:active{background:transparent;opacity:1}
 .map-card__link{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:1rem;text-decoration:none}
 .map-card__cta{display:inline-flex;align-items:center;gap:.5rem;background:#0A6E55;color:#fff;font-weight:600;font-size:.95rem;padding:.7rem 1rem;border-radius:2px;box-shadow:0 4px 14px rgba(6,15,30,.18);transition:background-color .2s}
 .map-card__link:hover .map-card__cta,.map-card__link:focus-visible .map-card__cta{background:#0B7A5E}
+
+/* contact map: interactive embed with its own zoom buttons, no overlay */
+.map-card iframe{pointer-events:auto}
