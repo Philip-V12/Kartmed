@@ -52,8 +52,8 @@
     ctx.clearRect(0, 0, W, H);
 
     ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, 7);
-    ctx.fillStyle = '#226CE0'; ctx.fill();
-    ctx.strokeStyle = 'rgba(0,212,255,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#0B7A5E'; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,217,143,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
     /* land dots, dimmer toward the edge */
     var di, lp, cosA = Math.cos(yaw), sinA = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt);
     for (di = 0; di < LV.length; di++) {
@@ -98,7 +98,7 @@
         vis = true;
         if (first) { ctx.moveTo(pp.x, pp.y); first = false; } else ctx.lineTo(pp.x, pp.y);
       });
-      ctx.strokeStyle = 'rgba(0,170,240,.8)'; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.strokeStyle = 'rgba(38,189,153,.8)'; ctx.lineWidth = 1.3; ctx.stroke();
       /* travelling pulse, inbound to Dubai */
       var ph = reduce ? 0.5 : ((t / 3200 + k * 0.173) % 1), idx = Math.floor(ph * steps), pp2 = pts[idx];
       if (pp2 && pp2.z > 0) {
@@ -116,8 +116,8 @@
     if (d.z > 0) {
       var rp = reduce ? 0.4 : ((t / 1800) % 1);
       ctx.beginPath(); ctx.arc(d.x, d.y, 5 + rp * 26, 0, 7);
-      ctx.strokeStyle = 'rgba(0,212,255,' + (0.75 * (1 - rp)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(d.x, d.y, 5.5, 0, 7); ctx.fillStyle = '#00D4FF'; ctx.fill();
+      ctx.strokeStyle = 'rgba(0,217,143,' + (0.75 * (1 - rp)).toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(d.x, d.y, 5.5, 0, 7); ctx.fillStyle = '#00D98F'; ctx.fill();
       ctx.font = '600 14px "Hanken Grotesk",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText('Dubai, UAE', d.x + 12, d.y - 10);
     }
   }

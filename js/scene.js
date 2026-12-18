@@ -39,7 +39,7 @@
       }
       return g;
     };
-    skylineSvg.appendChild(layer('#226CE0', 0, 80, 210, 26, 60, true));
+    skylineSvg.appendChild(layer('#0B7A5E', 0, 80, 210, 26, 60, true));
 
     /* Burj Khalifa — stepped, tapering spire */
     const bx = 1090;
@@ -49,18 +49,18 @@
     for (let i = half.length - 1; i >= 0; i--) d += ` L${bx + half[i][0]},${half[i][1]}`;
     d += ' Z';
     const burjGroup = mk('g', {});
-    burjGroup.appendChild(mk('path', { d, fill: '#0EA5F0' }));
-    burjGroup.appendChild(mk('path', { d, fill: 'none', stroke: 'rgba(0,212,255,.35)', 'stroke-width': '1' }));
+    burjGroup.appendChild(mk('path', { d, fill: '#26BD99' }));
+    burjGroup.appendChild(mk('path', { d, fill: 'none', stroke: 'rgba(0,217,143,.35)', 'stroke-width': '1' }));
     skylineSvg.appendChild(burjGroup);
 
     /* Burj Al Arab sail */
     const sx = 380;
-    skylineSvg.appendChild(mk('path', { d: `M${sx},400 V250 Q${sx + 6},190 ${sx + 30},140 Q${sx + 70},210 ${sx + 62},250 V400Z`, fill: '#0EA5F0' }));
+    skylineSvg.appendChild(mk('path', { d: `M${sx},400 V250 Q${sx + 6},190 ${sx + 30},140 Q${sx + 70},210 ${sx + 62},250 V400Z`, fill: '#26BD99' }));
 
-    skylineSvg.appendChild(layer('#1E56C6', 0, 40, 150, 22, 58, false));
+    skylineSvg.appendChild(layer('#0A6E55', 0, 40, 150, 22, 58, false));
 
     /* window lights */
-    const lights = mk('g', { class: 'lights', fill: '#00D4FF' });
+    const lights = mk('g', { class: 'lights', fill: '#00D98F' });
     for (let i = 0; i < 70; i++) {
       const c = mk('circle', { cx: (rnd() * W).toFixed(0), cy: (300 + rnd() * 95).toFixed(0), r: (0.9 + rnd() * 0.9).toFixed(1) });
       c.style.animationDelay = (rnd() * 5).toFixed(2) + 's';
@@ -163,10 +163,10 @@
       const prog = Math.min(1, Math.max(0, (t - b.t0 - 0.4) / b.dur));
       if (prog <= 0) continue;
       const fade = 0.25 + (1 - b.depth / 8) * 0.5;
-      ctx.strokeStyle = `rgba(0,212,255,${0.10 * fade})`;
+      ctx.strokeStyle = `rgba(0,217,143,${0.10 * fade})`;
       ctx.lineWidth = b.width * 5;
       strokeBranch(b, prog, ox, oy);
-      ctx.strokeStyle = `rgba(0,212,255,${0.55 * fade})`;
+      ctx.strokeStyle = `rgba(0,217,143,${0.55 * fade})`;
       ctx.lineWidth = b.width;
       strokeBranch(b, prog, ox, oy);
     }
@@ -177,7 +177,7 @@
       if (grown < 1) continue;
       const q = pointAt(b, p.u);
       const gr = 12 + b.width * 3;
-      ctx.fillStyle = 'rgba(0,212,255,.28)';
+      ctx.fillStyle = 'rgba(0,217,143,.28)';
       ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, gr, 0, 6.283); ctx.fill();
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath(); ctx.arc(q.x + ox, q.y + oy, 2.6, 0, 6.283); ctx.fill();

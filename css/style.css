@@ -1,17 +1,17 @@
-/* Kartmed Medical Supplies LLC. Flat blue theme with grey neutrals: #00D4FF #0EA5F0 #226CE0 #1E56C6 #FFFFFF, #2B3440 #1F2733 #4A5260 #F2F4F7. */
+/* Kartmed Medical Supplies LLC. Flat green theme from the 2026 logo pack: #00D98F #26BD99 #0B7A5E #0A6E55 #FFFFFF, navy #060F1E, deep green #07261E, neutrals #1F2733 #4A5260 #F2F4F7. */
 :root{
-  --abyss:#1E56C6;
-  --forest:#226CE0;
-  --deep:#1E56C6;
-  --primary:#226CE0;
-  --jade:#00D4FF;
+  --abyss:#0A6E55;
+  --forest:#0B7A5E;
+  --deep:#0A6E55;
+  --primary:#0B7A5E;
+  --jade:#00D98F;
   --mint:#FFFFFF;
   --mist:#F2F4F7;
   --line:#D5DAE1;
   --line-dark:rgba(255,255,255,.22);
   --ink:#1F2733;
   --ink-2:#4A5260;
-  --brass:#00D4FF;
+  --brass:#00D98F;
   --font-display:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --font-body:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
   --wrap:1240px;
@@ -38,7 +38,7 @@ ul{margin:0;padding:0;list-style:none}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:600 1rem/1 var(--font-body);padding:1.05rem 1.6rem;border:1.5px solid transparent;border-radius:2px;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;white-space:nowrap}
 .btn--primary{background:#fff;color:var(--abyss)}
-.btn--primary:hover{background:#00D4FF}
+.btn--primary:hover{background:#00D98F}
 .btn--ghost{border-color:var(--mint);color:#fff}
 .btn--ghost:hover{background:var(--mint);color:var(--abyss)}
 .btn--solid{background:var(--deep);color:#fff}
@@ -67,7 +67,7 @@ ul{margin:0;padding:0;list-style:none}
 .sub .sub-title{display:block;padding:.6rem .9rem .3rem;color:var(--jade);font-weight:600;font-size:.88rem}
 .sub .sub-nested a{padding-left:1.7rem;color:#FFFFFF;font-weight:400}
 .nav .cta a{background:var(--jade);color:var(--abyss);font-weight:600;margin-left:.5rem;border-radius:2px}
-.nav .cta a:hover{background:#00D4FF;color:var(--abyss)}
+.nav .cta a:hover{background:#00D98F;color:var(--abyss)}
 .menu-btn{display:none;width:46px;height:46px;background:none;border:1px solid var(--line-dark);cursor:pointer;color:#fff;align-items:center;justify-content:center}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:transform .25s,background-color .25s}
 .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
@@ -242,7 +242,7 @@ section{position:relative}
 .form-ok.show{display:block}
 
 /* footer */
-.site-footer{background:#2B3440;color:#FFFFFF;padding:4.5rem 0 2rem}
+.site-footer{background:#07261E;color:#FFFFFF;padding:4.5rem 0 2rem}
 .foot{display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--line-dark)}
 .site-footer h4{font:700 .95rem var(--font-body);color:#fff;margin-bottom:1rem;letter-spacing:0}
 .site-footer ul{display:grid;gap:.55rem}
@@ -304,7 +304,7 @@ address{font-style:normal}
 .sub{background:#fff;border-color:var(--line)}
 .sub a:hover{background:var(--mist)}
 .sub .sub-title{color:var(--primary)}
-.sub .sub-nested a{color:#1E56C6}
+.sub .sub-nested a{color:#0A6E55}
 .nav .cta a{background:var(--primary);color:#fff}
 .nav .cta a:hover{background:var(--deep);color:#fff}
 .menu-btn{border-color:var(--line);color:var(--abyss)}
@@ -321,14 +321,14 @@ address{font-style:normal}
 .art--globe canvas{display:block;width:100%;height:100%}
 
 /* royal blue headings and the white pillars section */
-.intro h2,.statement h2{color:#226CE0}
+.intro h2,.statement h2{color:#0B7A5E}
 .sec.pillars-sec{background:#fff;color:var(--ink)}
-.pillars-sec h2{color:#226CE0}
+.pillars-sec h2{color:#0B7A5E}
 .pillars-sec .pillar{color:var(--ink);border-left-color:var(--line)}
 .pillars-sec .pillar p{color:var(--ink-2)}
-.pillars-sec .pillar:nth-child(1) h3,.pillars-sec .pillar:nth-child(1) .go{color:#1E56C6}
-.pillars-sec .pillar:nth-child(2) h3,.pillars-sec .pillar:nth-child(2) .go{color:#226CE0}
-.pillars-sec .pillar:nth-child(3) h3,.pillars-sec .pillar:nth-child(3) .go{color:#0EA5F0}
+.pillars-sec .pillar:nth-child(1) h3,.pillars-sec .pillar:nth-child(1) .go{color:#0A6E55}
+.pillars-sec .pillar:nth-child(2) h3,.pillars-sec .pillar:nth-child(2) .go{color:#0B7A5E}
+.pillars-sec .pillar:nth-child(3) h3,.pillars-sec .pillar:nth-child(3) .go{color:#26BD99}
 .pillars-sec .pillar:hover h3{color:var(--ink)}
 @media (max-width:1060px){.pillars-sec .pillar,.pillars-sec .pillar:first-child,.pillars-sec .pillar:last-child{border-top-color:var(--line)}}
 
@@ -389,23 +389,23 @@ a.brand:active{background:transparent;opacity:1}
 /* FAQ blocks and keyword copy */
 .faq{background:var(--mist)}
 .faq-list{max-width:880px}
-.faq details{background:#fff;border:1px solid var(--line);border-left:4px solid #226CE0;margin:0 0 .75rem}
-.faq summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:600;color:#1E56C6;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq details{background:#fff;border:1px solid var(--line);border-left:4px solid #0B7A5E;margin:0 0 .75rem}
+.faq summary{cursor:pointer;padding:1.1rem 1.3rem;font-weight:600;color:#0A6E55;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:1.6rem;line-height:1;color:#226CE0;flex:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;color:#0B7A5E;flex:none}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{margin:0;padding:0 1.3rem 1.25rem;color:var(--ink-2)}
-.seo-copy h2{color:#226CE0;margin-bottom:1rem}
+.seo-copy h2{color:#0B7A5E;margin-bottom:1rem}
 .seo-copy .big{max-width:64rem}
-.sec-head .lede a,.big a{color:#226CE0;text-decoration:underline;text-underline-offset:3px}
+.sec-head .lede a,.big a{color:#0B7A5E;text-decoration:underline;text-underline-offset:3px}
 
 /* theme polish: consistent royal blue headings on light sections and gentle hover feedback */
-.faq h2,.sec:not(.deep):not(.dark) .sec-head h2,.seo-copy h2{color:#226CE0}
+.faq h2,.sec:not(.deep):not(.dark) .sec-head h2,.seo-copy h2{color:#0B7A5E}
 .faq-list{max-width:960px}
 .faq details{transition:box-shadow .2s,border-color .2s}
-.faq details:hover,.faq details[open]{border-color:#226CE0;box-shadow:0 6px 18px rgba(34,108,224,.12)}
+.faq details:hover,.faq details[open]{border-color:#0B7A5E;box-shadow:0 6px 18px rgba(11,122,94,.12)}
 .tile{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,86,198,.16);border-color:#226CE0}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(10,110,85,.16);border-color:#0B7A5E}
 .btn{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
 .btn:hover{transform:translateY(-1px)}
 .subnav a{transition:color .2s,border-color .2s}
@@ -417,7 +417,7 @@ a.brand:active{background:transparent;opacity:1}
 .partner{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3rem 0}
 .partner__in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:3rem;align-items:center}
 .partner__logo{background:#fff;border:1px solid var(--line);padding:1.6rem 1.8rem;display:flex;align-items:center;justify-content:center}
-.partner h2{color:#226CE0;margin:0 0 .6rem;font-size:clamp(1.5rem,2.4vw,2rem)}
+.partner h2{color:#0B7A5E;margin:0 0 .6rem;font-size:clamp(1.5rem,2.4vw,2rem)}
 .partner p{margin:0 0 1.2rem;color:var(--ink-2);max-width:46rem}
 .lepu-logo{display:inline-block;line-height:0}
 .lepu-logo img{display:block;height:auto;width:100%;max-width:240px}
@@ -433,20 +433,20 @@ a.brand:active{background:transparent;opacity:1}
 .sec.sec--white{background:#fff}
 
 /* video banner behind the "connected from Dubai" section, this page only */
-.sec.video-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100svh,56.25vw);padding:3rem 0;background:#1E56C6;color:#fff}
+.sec.video-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100svh,56.25vw);padding:3rem 0;background:#0A6E55;color:#fff}
 .video-banner__bg{position:absolute;inset:0;z-index:-1}
 .video-banner__bg video{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
-.video-banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,86,198,.8) 0%,rgba(30,86,198,.6) 34%,rgba(30,86,198,0) 46%)}
+.video-banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,110,85,.8) 0%,rgba(10,110,85,.6) 34%,rgba(10,110,85,0) 46%)}
 .video-banner .intro{grid-template-columns:minmax(0,1fr);gap:1.6rem}
 .video-banner .intro>*{max-width:min(33rem,43vw)}
 .video-banner .intro h2{color:#fff;margin-bottom:0;max-width:18ch}
 .video-banner .lede{color:#fff}
 .video-banner .btn--line{border-color:#fff;color:#fff}
-.video-banner .btn--line:hover{background:#fff;color:#1E56C6}
+.video-banner .btn--line:hover{background:#fff;color:#0A6E55}
 @media (max-width:1100px){
   .sec.video-banner{display:block;min-height:0;padding:55vw 0 4.5rem}
   .video-banner__bg{bottom:auto;height:56.25vw}
-  .video-banner__bg::after{background:linear-gradient(180deg,rgba(30,86,198,0) 70%,#1E56C6 99%)}
+  .video-banner__bg::after{background:linear-gradient(180deg,rgba(10,110,85,0) 70%,#0A6E55 99%)}
   .video-banner .intro>*{max-width:44rem}
 }
 @media (max-width:760px){
@@ -454,3 +454,15 @@ a.brand:active{background:transparent;opacity:1}
   .video-banner__bg{height:92vw}
   .video-banner__bg video{object-position:100% 50%}
 }
+
+/* logo pack v2026-12: transparent logos that sit directly on the page, no white boxes */
+.brand img{height:52px;width:auto}
+.site-footer .brand{display:inline-block;background:none;padding:0}
+.site-footer .brand img{height:64px;width:auto}
+.site-footer a.brand:active{background:transparent}
+.lepu-logo--foot{background:none;padding:0}
+.lepu-logo--foot img{width:130px;filter:brightness(0) invert(1);opacity:.85;transition:opacity .2s}
+.lepu-logo--foot:hover img{opacity:1}
+.partner__logo{background:none;border:0;padding:0;justify-content:flex-start}
+.partner__logo .lepu-logo img{max-width:260px}
+@media (max-width:640px){.brand img{height:36px}.site-footer .brand img{height:46px}}

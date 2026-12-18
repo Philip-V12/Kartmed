@@ -1,10 +1,17 @@
 Kartmed Medical Supplies LLC website
-Version 3
-Built 2026-12-17
+Version 4
+Built 2026-12-18
 
 Open index.html in a browser. All pages are static HTML, CSS and JavaScript.
 Fonts load from Google Fonts when online and fall back to system fonts offline.
 Domain: https://kartmedicals.com (canonical URLs, sitemap.xml and robots.txt use it).
+
+Changes since version 3:
+- New logo pack (green cross). Header uses the horizontal logo, footer uses the white reversed logo, both transparent with no white box.
+- New favicon, app icons and share image from the logo pack.
+- LEPU Medical logo shown without a white box: white in the footer, on the page background in the partner band.
+- Green theme: #0A6E55, #0B7A5E, #26BD99, #00D98F, with navy #060F1E and deep green #07261E.
+- Home intro shortened to "Headquartered in Dubai Media City, Kartmed Medical Supplies LLC combines advanced neurovascular technology."
 
 Changes since version 2:
 - Official Kartmed logo in the header and footer, plus favicon, app icon and share image made from it.
