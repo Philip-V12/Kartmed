@@ -432,28 +432,6 @@ a.brand:active{background:transparent;opacity:1}
 @media (max-width:760px){.partner__in{grid-template-columns:1fr;gap:1.5rem}.partner__logo{max-width:300px}}
 .sec.sec--white{background:#fff}
 
-/* video banner behind the "connected from Dubai" section, this page only */
-.sec.video-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100svh,56.25vw);padding:3rem 0;background:#0A6E55;color:#fff}
-.video-banner__bg{position:absolute;inset:0;z-index:-1}
-.video-banner__bg video{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
-.video-banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,110,85,.8) 0%,rgba(10,110,85,.6) 34%,rgba(10,110,85,0) 46%)}
-.video-banner .intro{grid-template-columns:minmax(0,1fr);gap:1.6rem}
-.video-banner .intro>*{max-width:min(33rem,43vw)}
-.video-banner .intro h2{color:#fff;margin-bottom:0;max-width:18ch}
-.video-banner .lede{color:#fff}
-.video-banner .btn--line{border-color:#fff;color:#fff}
-.video-banner .btn--line:hover{background:#fff;color:#0A6E55}
-@media (max-width:1100px){
-  .sec.video-banner{display:block;min-height:0;padding:55vw 0 4.5rem}
-  .video-banner__bg{bottom:auto;height:56.25vw}
-  .video-banner__bg::after{background:linear-gradient(180deg,rgba(10,110,85,0) 70%,#0A6E55 99%)}
-  .video-banner .intro>*{max-width:44rem}
-}
-@media (max-width:760px){
-  .sec.video-banner{padding-top:88vw}
-  .video-banner__bg{height:92vw}
-  .video-banner__bg video{object-position:100% 50%}
-}
 
 /* logo pack v2026-12: transparent logos that sit directly on the page, no white boxes */
 .brand img{height:52px;width:auto}
@@ -467,23 +445,20 @@ a.brand:active{background:transparent;opacity:1}
 .partner__logo .lepu-logo img{max-width:260px}
 @media (max-width:640px){.brand img{height:36px}.site-footer .brand img{height:46px}}
 
-/* green video banner flows out of the green hero: soft top fade, no hard seam */
-.video-banner__bg::before{content:"";position:absolute;inset:0 0 auto 0;height:22%;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0A6E55 0%,rgba(10,110,85,.6) 45%,rgba(10,110,85,0) 100%)}
-.hero{border-bottom:0}
-
-/* white video banner: green hero fades softly into white, dark text on the light video */
-.sec.video-banner{background:#fff;color:var(--ink)}
-.video-banner__bg::before{content:"";position:absolute;inset:0 0 auto 0;height:26%;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0A6E55 0%,rgba(10,110,85,.55) 22%,rgba(255,255,255,.6) 60%,rgba(255,255,255,0) 100%)}
-.video-banner__bg::after{background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 34%,rgba(255,255,255,0) 50%)}
-.video-banner .intro h2{color:#0A6E55}
-.video-banner .big{color:var(--ink)}
-.video-banner .lede{color:var(--ink-2)}
-.video-banner .btn--line{border-color:#0A6E55;color:#0A6E55}
-.video-banner .btn--line:hover{background:#0A6E55;color:#fff}
-.sec.video-banner{padding-top:max(3rem,9vw)}
-@media (max-width:1100px){
-  .sec.video-banner{padding:55vw 0 4.5rem}
-  .video-banner__bg::before{height:20%}
-  .video-banner__bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 70%,#fff 99%)}
+/* "connected from Dubai" section: text and video side by side, never overlapping.
+   The green hero fades to white in the section background (static, nothing layered over the video, so no flicker). */
+.sec.vb-sec{background:linear-gradient(180deg,#0A6E55 0,#fff clamp(4.5rem,9vw,8rem),#fff 100%);color:var(--ink);padding:clamp(6.5rem,12vw,10rem) 0 clamp(4.5rem,8vw,7rem)}
+.vb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.vb__text{max-width:34rem}
+.vb__text h2{color:#0A6E55;font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.1;margin:0 0 1.4rem;max-width:19ch;text-wrap:balance}
+.vb__lead{font-size:clamp(1.1rem,1.35vw,1.3rem);line-height:1.6;color:var(--ink);margin:0 0 1rem;max-width:36rem}
+.vb__note{color:var(--ink-2);line-height:1.6;margin:0 0 2rem;padding-left:1rem;border-left:3px solid #00D98F;max-width:34rem}
+.vb-sec .btn--line{border-color:#0A6E55;color:#0A6E55}
+.vb-sec .btn--line:hover{background:#0A6E55;color:#fff}
+.vb__media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 58% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 58% 50%,#000 62%,transparent 100%)}
+.vb__media video{display:block;width:100%;height:100%;object-fit:cover;object-position:88% 50%}
+@media (max-width:900px){
+  .vb{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .vb__media{order:-1;aspect-ratio:16/11;max-width:40rem;width:100%;justify-self:center}
+  .vb__text{max-width:40rem}
 }
-@media (max-width:760px){.sec.video-banner{padding-top:88vw}}
