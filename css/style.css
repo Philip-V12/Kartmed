@@ -469,3 +469,12 @@ a.brand:active{background:transparent;opacity:1}
 
 /* tourism globe: no box behind it, the globe sits on the page */
 .split .art.art--globe{background:transparent}
+
+/* contact: map card, the whole map opens Google Maps */
+.info-list address a{text-decoration:none;font-size:inherit;font-family:inherit;color:inherit}
+.info-list address a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.map-card{position:relative;margin-top:1.6rem;aspect-ratio:4/3;max-width:30rem;overflow:hidden;border:1px solid var(--line);background:#E8EFEC}
+.map-card iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+.map-card__link{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:1rem;text-decoration:none}
+.map-card__cta{display:inline-flex;align-items:center;gap:.5rem;background:#0A6E55;color:#fff;font-weight:600;font-size:.95rem;padding:.7rem 1rem;border-radius:2px;box-shadow:0 4px 14px rgba(6,15,30,.18);transition:background-color .2s}
+.map-card__link:hover .map-card__cta,.map-card__link:focus-visible .map-card__cta{background:#0B7A5E}

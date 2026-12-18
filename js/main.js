@@ -98,7 +98,7 @@
       if (!ok) { const first = form.querySelector('.invalid input,.invalid select,.invalid textarea'); if (first) first.focus(); return; }
       const v = (n) => form.elements[n].value.trim();
       const text = `New enquiry — Kartmed website\nName: ${v('name')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nCategory: ${form.elements.category.selectedOptions[0].text}\n\n${v('message')}`;
-      window.open('https://wa.me/971509652403?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      window.open('https://wa.me/971529521810?text=' + encodeURIComponent(text), '_blank', 'noopener');
       form.querySelector('.form-ok').classList.add('show');
     });
     form.querySelectorAll('input,select,textarea').forEach((el) => el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
