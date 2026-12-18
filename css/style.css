@@ -462,3 +462,7 @@ a.brand:active{background:transparent;opacity:1}
   .vb__media{order:-1;aspect-ratio:16/11;max-width:40rem;width:100%;justify-self:center}
   .vb__text{max-width:40rem}
 }
+
+/* home hero: the old headline becomes a small line above the keyword headline */
+.hero__eyebrow{margin:0 0 1.1rem;font-size:clamp(.82rem,1vw,.95rem);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#CFF7E8}
+.hero .reveal:nth-child(4){animation-delay:1.3s}
