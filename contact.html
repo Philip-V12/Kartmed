@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kartmedicals.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact Kartmed", "item": "https://kartmedicals.com/contact"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=47">
+<link rel="stylesheet" href="css/style.css?v=48">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 </head>
 <body>
@@ -47,8 +47,26 @@
    </ul>
    <a class="btn btn--wa" href="https://wa.me/971529521810" target="_blank" rel="noopener">Chat on WhatsApp</a>
    <div class="map-card">
-    <iframe src="https://www.google.com/maps?q=Kartmed+Medical+Supplies+LLC@25.0961678,55.1576417&amp;ll=25.0961678,55.1576417&amp;z=16&amp;hl=en&amp;output=embed" title="Map showing Kartmed Medical Supplies LLC in Dubai Media City" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <iframe id="kartmed-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3613.1680343183625!2d55.155066775346114!3d25.09617263578519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b7b5ab27821%3A0x301f289299b03856!2sKartmed%20Medical%20Supplies%20LLC!5e0!3m2!1sen!2sus!4v1797591731395!5m2!1sen!2sus" title="Map showing Kartmed Medical Supplies LLC in Dubai Media City" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="map-zoom" role="group" aria-label="Map zoom">
+     <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+     <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
    </div>
+   <script>
+   /* zoom buttons: change the visible span of the Google Maps embed (smaller span = closer) */
+   (function(){
+    var f=document.getElementById('kartmed-map'); if(!f)return;
+    var base=f.getAttribute('src'), m=base.match(/!1d([0-9.]+)/); if(!m)return;
+    var span=parseFloat(m[1]), min=span/16, max=span*16;
+    document.querySelectorAll('.map-zoom button').forEach(function(b){
+     b.addEventListener('click',function(){
+      span=b.getAttribute('data-zoom')==='in'?Math.max(min,span/2):Math.min(max,span*2);
+      f.src=base.replace(/!1d[0-9.]+/,'!1d'+span.toFixed(4));
+     });
+    });
+   })();
+   </script>
   </div>
   <form class="form" id="enquiry" novalidate>
    <div class="row">
