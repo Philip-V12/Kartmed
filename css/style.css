@@ -466,3 +466,6 @@ a.brand:active{background:transparent;opacity:1}
 /* home hero: the old headline becomes a small line above the keyword headline */
 .hero__eyebrow{margin:0 0 1.1rem;font-size:clamp(.82rem,1vw,.95rem);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#CFF7E8}
 .hero .reveal:nth-child(4){animation-delay:1.3s}
+
+/* tourism globe: no box behind it, the globe sits on the page */
+.split .art.art--globe{background:transparent}
