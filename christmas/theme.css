@@ -1,0 +1,39 @@
+/* Kartmed temporary Christmas theme. Everything here is prefixed kx- and can be deleted with this folder. */
+.kx,.kx *{pointer-events:none}
+.kx svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.kx-themed .site-header{border-bottom-color:#fff}
+
+/* layers: page < snow 80 < WhatsApp 90 < snowy edge 99 < header 100 */
+#kx-snow{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:80}
+.kx-edge{position:fixed;left:0;right:0;height:18px;z-index:99;background-repeat:repeat-x;background-size:420px 18px;filter:drop-shadow(0 2px 2px rgba(40,70,110,.22))}
+
+.kx-wreath{position:absolute;z-index:2;transform-origin:50% 0}
+.kx-ribbon{position:absolute;left:50%;top:0;width:7%;min-width:4px;transform:translateX(-50%);background:linear-gradient(90deg,#a30f22 0 22%,#d3233a 22% 78%,#a30f22 78%)}
+.kx-ring{position:absolute;left:0;right:0;bottom:0}
+
+.kx-fly{position:absolute;left:0;z-index:1;visibility:hidden;will-change:transform}
+.kx-santa{position:absolute;z-index:2}
+.kx-drift{position:absolute;left:0;right:0;bottom:-1px;height:52px;z-index:1}
+
+/* movement exists only while html.kx-on is set, so the button stops all of it.
+   !important is needed because the site switches all animation off for reduced motion,
+   and a visitor who presses the button has asked for it. */
+.kx-on .kx-wreath{animation:kx-sway 5.5s ease-in-out infinite!important}
+.kx-on .kx-wreath.kx-alt{animation-delay:-2.7s!important}
+.kx-on .kx-fly{visibility:visible;animation:kx-cross 26s linear infinite!important}
+.kx-on .kx-bob{animation:kx-bob 2.6s ease-in-out infinite!important}
+.kx-on .kx-arm{animation:kx-wave 1.5s ease-in-out infinite!important}
+.kx-on .kx-legs-a{animation:kx-gallop .7s ease-in-out infinite!important}
+.kx-on .kx-legs-b{animation:kx-gallop .7s ease-in-out -.35s infinite!important}
+.kx-arm,.kx-legs-a,.kx-legs-b{transform-box:view-box}
+@keyframes kx-sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+@keyframes kx-cross{0%{transform:translateX(-110%)}72%,100%{transform:translateX(calc(var(--kx-w) + 10%))}}
+@keyframes kx-bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes kx-wave{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg)}}
+@keyframes kx-gallop{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+
+.kx-btn{position:fixed;left:1.2rem;bottom:1.2rem;z-index:90;width:44px;height:44px;padding:0;border:1.5px solid rgba(255,255,255,.75);border-radius:50%;background:#07261E;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(6,15,30,.25)}
+.kx-btn:hover{background:#0B7A5E}
+.kx-btn svg{width:24px;height:24px;pointer-events:none}
+.kx-on .kx-btn .kx-slash{display:none}
+@media print{.kx,.kx-btn{display:none!important}}

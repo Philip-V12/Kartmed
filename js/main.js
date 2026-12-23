@@ -104,3 +104,4 @@
     form.querySelectorAll('input,select,textarea').forEach((el) => el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
   }
 })();
+/* temporary Christmas theme, ends 20 Jan 2027 (India time): delete this line and the christmas folder to remove it */ if (Date.now() < Date.parse('2027-01-21T00:00:00+05:30')) window.addEventListener('load', () => document.head.append(Object.assign(document.createElement('script'), { src: 'christmas/theme.js' })));
