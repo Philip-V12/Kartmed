@@ -131,6 +131,13 @@
       '<path d="M122 67C140 62 164 62 182 67" stroke="#fff" stroke-width="16" stroke-linecap="round"/></svg>';
   }
 
+  /* the tail and pom-pom are one group, so they swing on their own */
+  const hatArt = '<div class="kx-hop"><svg viewBox="0 0 64 54" fill="none">' +
+    '<path d="M17 44C17 25 26 9 41 8C52 12 56 28 56 44Z" fill="#cf2036"/><path d="M44 10C52 16 55 30 55.500 44H48C49 30 48 18 44 10Z" fill="#a01326"/>' +
+    '<g class="kx-tail"><path d="M50 15C45 1 17 -1 7 25L14 28C19 19 27 18 32 24C38 27 46 23 50 15Z" fill="#cf2036"/><path d="M31 24C27 17 19 18 14 28" stroke="#a01326" stroke-width="2.400" stroke-linecap="round"/>' +
+    '<circle cx="9.500" cy="30" r="7" fill="#fff" stroke="#b4c5d6" stroke-width="1.600"/></g>' +
+    '<path d="M18 38C22 35 25 38 28 36.500C31 34.500 35 37.500 38 36C42 34.500 45 37.500 48 36.500C52 35 55 37 57 39C62 41 62 49 57 50C54 52.500 50 50 47 51.500C43 53 40 50.500 36 51.500C32 53 29 50.500 25 51.500C21 52.500 19 50.500 16 50C11 48 12 40 18 38Z" fill="#fff" stroke="#b4c5d6" stroke-width="1.600" stroke-linejoin="round"/></svg></div>';
+
   const driftArt = '<svg viewBox="0 0 1200 52" preserveAspectRatio="none"><path d="M0 26C160 2 330 4 520 22C720 40 900 34 1010 14C1090 2 1150 8 1200 18V52H0Z" fill="#cfdcf0"/><path d="M0 38C180 18 360 20 560 30C760 42 930 42 1040 28C1110 20 1160 22 1200 30V52H0Z" fill="#fff"/></svg>';
   const edgeArt = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="18" viewBox="0 0 420 18" preserveAspectRatio="none"><path fill="#fff" d="M0 0H420V7C408 7 404 14 390 14C376 14 372 6 358 6C346 6 342 11 330 11C316 11 312 18 294 18C278 18 276 8 262 8C250 8 246 13 234 13C220 13 218 5 202 5C188 5 186 16 168 16C152 16 150 7 136 7C124 7 122 12 108 12C94 12 92 6 78 6C62 6 60 17 42 17C24 17 20 7 0 7Z"/></svg>';
 
@@ -353,6 +360,24 @@
     if (lift && lift < innerHeight / 2) button.style.bottom = lift + 'px';
   }
 
+  /* ---------------------------------------------- hats, red + on the logos */
+  const logo = header.querySelector('.brand img');
+  const contact = header.querySelector('.nav .cta');
+  const logoSrc = logo && logo.getAttribute('src');
+  const icons = [...document.querySelectorAll('link[rel="icon"]')];
+  let redIcon = null;
+  function dressHeader() {
+    if (logo) { layer('div', 'kx-hat kx-hat-k', logo.parentElement, hatArt); logo.src = base + 'kartmed-logo-red.svg'; }
+    if (contact) layer('div', 'kx-hat kx-hat-cta', contact, hatArt);
+    redIcon = Object.assign(document.createElement('link'), { rel: 'icon', type: 'image/png', href: base + 'favicon-red.png' });
+    icons.forEach((i) => i.remove());
+    document.head.append(redIcon);
+  }
+  function undressHeader() {
+    if (logo) logo.src = logoSrc;
+    if (redIcon) { redIcon.remove(); document.head.append(...icons); }
+  }
+
   /* ----------------------------------------------------------------- start */
   let edge, watcher, timer = 0, ticker = 0;
   function layout() {
@@ -375,6 +400,7 @@
     button.addEventListener('click', () => setOn(!on, true));
     document.body.append(button); added.push(button);
 
+    dressHeader();
     ring = wreathArt();
     const sections = [...main.querySelectorAll('section')];
     topPair = [makeWreath(sections[0], false), makeWreath(sections[0], true)];
@@ -409,6 +435,7 @@
     if (watcher) watcher.disconnect();
     if (cta) cta.style.paddingBottom = '';
     added.forEach((e) => e.remove());
+    undressHeader();
     root.classList.remove('kx-on', 'kx-themed');
     css.remove();
   }
